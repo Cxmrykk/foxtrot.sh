@@ -22,15 +22,15 @@ Download the latest release and check it against its checksum:
 
 ```sh
 mkdir -p ~/.local/bin && cd ~/.local/bin
-curl -fsSLO https://github.com/OWNER/REPO/releases/latest/download/foxtrot.sh
-curl -fsSLO https://github.com/OWNER/REPO/releases/latest/download/foxtrot.sh.sha256
+curl -fsSLO https://github.com/Cxmrykk/foxtrot.sh/releases/latest/download/foxtrot.sh
+curl -fsSLO https://github.com/Cxmrykk/foxtrot.sh/releases/latest/download/foxtrot.sh.sha256
 sha256sum -c foxtrot.sh.sha256 && chmod +x foxtrot.sh
 ```
 
 To build from source instead:
 
 ```sh
-git clone https://github.com/OWNER/REPO.git && cd REPO
+git clone https://github.com/Cxmrykk/foxtrot.sh.git && cd REPO
 ./build.sh ~/.local/bin/foxtrot.sh
 ```
 
