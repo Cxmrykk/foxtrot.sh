@@ -30,7 +30,7 @@ sha256sum -c foxtrot.sh.sha256 && chmod +x foxtrot.sh
 To build from source instead:
 
 ```sh
-git clone https://github.com/Cxmrykk/foxtrot.sh.git && cd REPO
+git clone https://github.com/Cxmrykk/foxtrot.sh.git && cd foxtrot.sh
 ./build.sh ~/.local/bin/foxtrot.sh
 ```
 
