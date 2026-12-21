@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Check that the config defaults are placeholders
+        run: |
+          ok=1
+          grep -qxF 'FOXTROT_URL="${FOXTROT_URL:-}"' src/100-config.sh || ok=0
+          grep -qxF 'FOXTROT_APP_TOKEN="${FOXTROT_APP_TOKEN:-PASTE_APP_TOKEN_HERE}"' src/100-config.sh || ok=0
+          grep -qxF 'FOXTROT_ADMIN_TOKEN="${FOXTROT_ADMIN_TOKEN:-}"' src/100-config.sh || ok=0
+          if (( ! ok )); then
+            echo "src/100-config.sh must keep an empty URL and placeholder tokens" >&2
+            exit 1
+          fi
+
+      - name: Build
+        run: bash ./build.sh
+
+      - name: ShellCheck
+        run: shellcheck --shell=bash --severity=error dist/foxtrot.sh
+
+      - name: Smoke test
+        run: |
+          dist/foxtrot.sh help >/dev/null
+          if dist/foxtrot.sh no-such-command >/dev/null 2>&1; then
+            echo "an unknown command should fail" >&2
+            exit 1
+          fi
+
+      - name: Upload the built script
+        uses: actions/upload-artifact@v4
+        with:
+          name: foxtrot-sh
+          path: dist/foxtrot.sh
+          if-no-files-found: error
